@@ -11,7 +11,7 @@ pipeline {
         stage("Workspace cleanup"){
             steps{
                 script{
-                    cleanWs()
+                    clean_ws()
                 }
             }
         }
@@ -19,7 +19,7 @@ pipeline {
         stage('Git: Code Checkout') {
             steps {
                 script{
-                    code_checkout("https://github.com/Piyush6917/Wanderlust-Mega-Project.git","main")
+                    clone("https://github.com/Piyush6917/Wanderlust-Mega-Project.git", "main")
                 }
             }
         }
@@ -37,18 +37,10 @@ pipeline {
         stage("Update: Kubernetes manifests"){
             steps{
                 script{
-                    dir('kubernetes'){
-                        sh """
-                            sed -i -e s/wanderlust-backend-beta.*/wanderlust-backend-beta:${params.BACKEND_DOCKER_TAG}/g backend.yaml
-                        """
-                    }
-                    
-                    dir('kubernetes'){
-                        sh """
-                            sed -i -e s/wanderlust-frontend-beta.*/wanderlust-frontend-beta:${params.FRONTEND_DOCKER_TAG}/g frontend.yaml
-                        """
-                    }
-                    
+                    update_k8s_manifests(
+                        params.BACKEND_DOCKER_TAG,
+                        params.FRONTEND_DOCKER_TAG
+                    )
                 }
             }
         }

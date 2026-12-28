@@ -24,7 +24,7 @@ pipeline {
         stage("Workspace cleanup"){
             steps{
                 script{
-                    cleanWs()
+                    clean_ws()
                 }
             }
         }
@@ -32,7 +32,7 @@ pipeline {
         stage('Git: Code Checkout') {
             steps {
                 script{
-                    code_checkout("https://github.com/Piyush6917/Wanderlust-Mega-Project.git","main")
+                    clone("https://github.com/Piyush6917/Wanderlust-Mega-Project.git", "main")
                 }
             }
         }

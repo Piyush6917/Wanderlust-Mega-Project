@@ -334,6 +334,12 @@ sudo apt-get install trivy -y
 - <b>Now again, Go to <mark> Manage Jenkins --> System</mark> and search for Global Trusted Pipeline Libraries:</b
 ![image](https://github.com/user-attachments/assets/874b2e03-49b9-4c26-9b0f-bd07ce70c0f1)
 ![image](https://github.com/user-attachments/assets/1ca83b43-ce85-4970-941d-9a819ce4ecfd)
+
+The shared-library steps are in the repository's root `vars/` directory. Configure a
+Global Trusted Pipeline Library with the name `Shared`, this repository's Git URL,
+and `main` as its default version to match `@Library('Shared')` in the Jenkinsfiles.
+Create a Jenkins username/password credential with ID `DockerHub-cred`, Docker Hub
+username `piyushp27`, and your Docker Hub access token as the password.
 #
 - <b>Login to SonarQube server, go to <mark>Administration --> Webhook</mark> and click on create </b>
 ![image](https://github.com/user-attachments/assets/16527e72-6691-4fdf-a8d2-83dd27a085cb)
